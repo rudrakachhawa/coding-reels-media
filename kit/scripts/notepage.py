@@ -2,8 +2,8 @@
     from notepage import *
     check(JAVA,PYTHON,CPP)                 # runs all three; stops if the outputs differ
     save('biggest','Find the biggest number','One plain sentence.',BODY,'/path/to/repo')
-Page address: https://rkdevv-notes.embarko.app/n/?biggest"""
-import html,os,subprocess,tempfile,json
+Page address: https://rkdevv-notes.embarko.app/n/?note=biggest#biggest"""
+import html,os,subprocess,tempfile,json,glob
 def code(java,python,cpp):
     L=[('Java',java),('Python',python),('C++',cpp)]
     t=''.join(f'<button role="tab" aria-selected="{"true" if i==0 else "false"}">{n}</button>' for i,(n,_) in enumerate(L))
@@ -25,4 +25,11 @@ def steps_table(head,rows):
     e=lambda x:html.escape(str(x))
     return '<table class="trace"><tr>'+''.join(f'<th>{e(h)}</th>' for h in head)+'</tr>'+''.join('<tr>'+''.join(f'<td>{e(c)}</td>' for c in r)+'</tr>' for r in rows)+'</table>'
 def save(slug,title,desc,body,repo):
-    json.dump({'title':title,'desc':desc,'body':f'<h1>{title}</h1>\n<p class="lead">{desc}</p>\n{body}'},open(f'{repo}/notes/{slug}.json','w'),ensure_ascii=False); print('saved',slug)
+    json.dump({'title':title,'desc':desc,'body':f'<h1>{title}</h1>\n<p class="lead">{desc}</p>\n{body}'},open(f'{repo}/notes/{slug}.json','w'),ensure_ascii=False); index(repo); print('saved',slug)
+def index(repo):
+    """list of all notes, shown when a link arrives without its name"""
+    L=[]
+    for f in sorted(glob.glob(f'{repo}/notes/*.json')):
+        n=os.path.basename(f)[:-5]
+        if n!='index': L.append([n,json.load(open(f))['title']])
+    json.dump(L,open(f'{repo}/notes/index.json','w'),ensure_ascii=False)

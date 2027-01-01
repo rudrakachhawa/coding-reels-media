@@ -45,10 +45,10 @@ Write JAVA, PYTHON and CPP as complete programs that beginners can run, with sho
 Body, in plain words: a picture (boxes() or a small inline SVG, or steps_table() to show values changing), "How it works" as a numbered list (<ol class="steps">), "The code" with code(JAVA,PYTHON,CPP), "A common mistake", and "Try this" with the answer in <details>. Same values as the reel. Section headings are <h2>.
 SVG colours: background #0b0e1c, text #fff4db, accents #ffc73d #ff6b5c #33bfad #738cf2 #db80cc.
 Then save(slug,title,one_sentence,BODY,REPO). See notes/array.json for a finished one.
-The page opens at https://rkdevv-notes.embarko.app/n/?slug . Embarko itself needs no new deploy.
+The page opens at https://rkdevv-notes.embarko.app/n/?note=slug#slug . Use exactly this form everywhere: the DM button, the sheet and your own checks. Never use /n/?slug, because Instagram removes a name that has no value and people land on an empty page. Embarko itself needs no new deploy.
 
 ## 5. Upload
-Copy the reel to REPO/reels/NNN-slug.mp4. Add only that file and notes/slug.json, commit, `git pull --rebase`, push to main.
+Copy the reel to REPO/reels/NNN-slug.mp4. Add only that file, notes/slug.json and notes/index.json (save() updates it), commit, `git pull --rebase`, push to main.
 Check that https://raw.githubusercontent.com/rudrakachhawa/coding-reels-media/main/reels/NNN-slug.mp4 returns the same sha256 as your file.
 
 ## 6. Post on the hour
@@ -71,7 +71,7 @@ list_instagram_media gives the new reel's id (match the permalink). create_autom
 - public_replies ["Check your DMs! 📩"]
 - welcome_message: "Hi {first_name}! Your code for "TITLE" is ready. Tap below to get it." button "Send me the code"
 - follow_gate enabled, message "Please follow @rk.devv first, then tap the button again to get your code."
-- dm_text "Here you go, {first_name}! A simple explanation, plus Java, Python and C++ code you can copy." button "Open notes" with the page link
+- dm_text "Here you go, {first_name}! A simple explanation, plus Java, Python and C++ code you can copy." button "Open notes" with the page link https://rkdevv-notes.embarko.app/n/?note=slug#slug
 Check in the reply that status is live.
 
 ## 8. Clean up
